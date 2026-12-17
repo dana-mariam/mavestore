@@ -1,0 +1,31 @@
+# WordPress core (installed on the server, not tracked)
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/index.php
+/license.txt
+/readme.html
+/xmlrpc.php
+
+# Secrets and environment
+wp-config.php
+.env
+*.env
+
+# Content that lives on the server, not in git
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/cache/
+wp-content/database/
+wp-content/ai1wm-backups/
+wp-content/updraft/
+*.sql
+*.sqlite
+*.wpress
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
