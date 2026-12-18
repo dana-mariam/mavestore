@@ -53,7 +53,7 @@ html[dir="rtl"] .lucide-arrow-down-right { scale: -1 1; }
 
 /* Light motes: small specks of warm light drifting slowly upward. Soft, no stars, no flashing. */
 .hero-particle, .mote {
-  --o: .7;
+  --o: .4;
   width: 3px !important; height: 3px !important;
   border-radius: 50%;
   background: #d9c6a5 !important;
@@ -63,9 +63,9 @@ html[dir="rtl"] .lucide-arrow-down-right { scale: -1 1; }
   animation: mote-drift 42s linear infinite, mote-glint 6s ease-in-out infinite;
 }
 .hero-particle { animation: mote-drift 42s linear infinite, mote-glint 6s ease-in-out infinite !important; }
-.hero-particle:nth-child(2n), .mote:nth-child(2n) { width: 2px !important; height: 2px !important; --o: .6; }
-.hero-particle:nth-child(3n), .mote:nth-child(3n) { width: 4px !important; height: 4px !important; --o: .5; }
-.hero-particle:nth-child(5n), .mote:nth-child(5n) { --o: .85; }
+.hero-particle:nth-child(2n), .mote:nth-child(2n) { width: 2px !important; height: 2px !important; --o: .35; }
+.hero-particle:nth-child(3n), .mote:nth-child(3n) { width: 4px !important; height: 4px !important; --o: .3; }
+.hero-particle:nth-child(5n), .mote:nth-child(5n) { --o: .5; }
 @keyframes mote-drift {
   0%   { transform: translate3d(0, 0, 0);          opacity: 0; }
   15%  {                                            opacity: var(--o); }
