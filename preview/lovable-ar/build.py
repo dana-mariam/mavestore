@@ -266,7 +266,8 @@ for src, out in PAGES.items():
     h = h.replace('<html lang="en"', '<html lang="ar" dir="rtl"', 1)
     h = re.sub(r'<link[^>]*fonts\.googleapis\.com/css2[^>]*>', FONTS, h)
     h = re.sub(r'href="/assets/styles-[^"]+\.css"', 'href="styles.css"', h)
-    h = h.replace("</head>", '<link rel="stylesheet" href="rtl.css"></head>', 1)
+    ver = __import__("hashlib").md5((HERE / "rtl.css").read_bytes()).hexdigest()[:8]   # cache-buster: browsers always get the latest
+    h = h.replace("</head>", f'<link rel="stylesheet" href="rtl.css?v={ver}"></head>', 1)
     h = h.replace('src="/__l5e/', f'src="{LOVABLE}/__l5e/').replace('href="/favicon', f'href="{LOVABLE}/favicon')
     h = re.sub(r'href="(/[^"]*|#[^"]*)"', link, h)
     h = re.sub(r"(alt|aria-label|placeholder|title|content)=\"([^\"]*)\"", tr_attr, h)
