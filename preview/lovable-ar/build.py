@@ -248,8 +248,6 @@ for src, out in PAGES.items():
     # Removed by request: the "A little inspiration, daily" gallery section
     h = re.sub(r'<section(?:(?!<section).)*?(?:A little inspiration, daily|إلهام صغير، كل يوم).*?</section>', '', h, count=1, flags=re.S)
     h = h.replace('<span class="hero-particle"', EXTRA_MOTES + '<span class="hero-particle"', 1)
-    if out == "index.html":
-        h = h.replace("</body>", MOTE_FIELD + "</body>", 1)
     h = h.replace("</body>", TAIL + "</body>", 1)
     (HERE / out).write_text(h, encoding="utf-8")
     body = re.sub(r"<(script|style)\b.*?</\1>", "", h, flags=re.S)

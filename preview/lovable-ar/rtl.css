@@ -93,3 +93,27 @@ html[dir="rtl"] .lucide-arrow-down-right { scale: -1 1; }
 
 /* Arabic words run wider than Cormorant: keep the hero title on two lines like Lovable */
 html[dir="rtl"] h1.font-serif { font-size: clamp(3rem, 6vw, 5.4rem) !important; }
+
+/* ===== Hero refinement: clean ivory background, no specks, no frame behind the products ===== */
+.hero-particle, .mote-field { display: none !important; }
+main > section:first-of-type {
+  background:
+    radial-gradient(60% 55% at 30% 45%, rgba(255, 252, 246, .9), rgba(255, 252, 246, 0) 70%),
+    radial-gradient(45% 40% at 78% 30%, rgba(240, 229, 212, .35), rgba(240, 229, 212, 0) 70%),
+    #F8F5F0 !important;
+}
+/* the large grey glow and the two arch shapes behind the products */
+main > section:first-of-type > .blur-3xl,
+.max-w-\[39rem\].self-end > div.absolute { display: none !important; }
+/* blend the photo into the ivory: its light backdrop multiplies away, its edges fade out softly */
+.max-w-\[39rem\].self-end > img {
+  mix-blend-mode: multiply;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 100%);
+  mask-composite: intersect;
+}
