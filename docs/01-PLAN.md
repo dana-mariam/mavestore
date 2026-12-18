@@ -39,7 +39,7 @@
 - [ ] اللوغو بصيغة SVG أو PNG شفاف
 - [ ] معلومات التواصل: رقم واتساب، إيميل، إنستغرام، العنوان (إذا في)
 - [x] ربطنا مشروع Lovable بـ GitHub (`exact-view-screen-craft`، للقراءة بس) وأخدنا منه الكود والـ CSS (التفاصيل بـ `02-FRONTEND-FROM-LOVABLE.md`)
-- [ ] **الخط العربي:** لسا ما انختار (1 Amiri + Readex Pro · 2 Noto Naskh + IBM Plex · 3 El Messiri + Tajawal)
+- [x] **الخط العربي:** El Messiri للعناوين + Tajawal للنص (الخيار 3، 18-12-2026). الإنجليزي والأرقام ضلوا بخطوط Lovable (Cormorant Garamond + Manrope)
 - [x] **Milestones** على GitHub لكل مرحلة (بدون Issues، حسب القرار)
 
 **🔴 النهاية:** كل القرارات محسومة ومكتوبة، وملف المنتجات (Excel/CSV) والصور جاهزين.

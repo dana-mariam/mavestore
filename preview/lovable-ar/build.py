@@ -183,23 +183,14 @@ MOTE_FIELD = '<div class="mote-field" aria-hidden="true">' + "".join(
 ) + "</div>"
 
 FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500'
-         '&family=Manrope:wght@400;500;600&family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;500;600'
-         '&family=Noto+Naskh+Arabic:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600'
-         '&family=El+Messiri:wght@400;500;600&family=Tajawal:wght@300;400;500&display=swap">')
+         '&family=Manrope:wght@400;500;600'
+         '&family=El+Messiri:wght@400;500;600&family=Tajawal:wght@300;400;500&display=swap">')  # Arabic: font 3, chosen 2026-12-18
 
 TAIL = """
-<div class="font-switch" role="group" aria-label="مقارنة الخطوط (للمراجعة فقط)">الخط:
-  <button data-f="1" aria-pressed="true">1</button><button data-f="2" aria-pressed="false">2</button><button data-f="3" aria-pressed="false">3</button>
-</div>
 <script>
 // Reveal on scroll, like Lovable
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { threshold: 0.08 });
 document.querySelectorAll('.reveal-section').forEach(el => io.observe(el));
-// Font comparison (review only)
-const sw = document.querySelectorAll('.font-switch button');
-const pick = f => { document.documentElement.dataset.font = f; sw.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); try { localStorage.mave_font = f; } catch (e) {} };
-sw.forEach(b => b.onclick = () => pick(b.dataset.f));
-try { if (localStorage.mave_font) pick(localStorage.mave_font); } catch (e) {}
 </script>
 """
 
