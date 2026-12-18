@@ -29,3 +29,6 @@ Thumbs.db
 .vscode/
 .idea/
 node_modules/
+
+# full-size downloads of the design images (21 MB); compressed copies live in preview/lovable-ar/share/img
+preview/lovable-ar/img/

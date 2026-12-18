@@ -1,0 +1,113 @@
+/* MAVE — Arabic / RTL layer on top of Lovable's own styles.css (unchanged).
+   Only what Arabic needs: direction, Arabic glyph fonts, no letter-spacing, room for Arabic line heights. */
+
+:root {
+  /* Arabic fonts, chosen 2026-12-18 (option 3) */
+  --ar-serif: "El Messiri";
+  --ar-sans: "Tajawal";
+}
+
+/* Lovable fonts stay first: Latin (MAVE, Copymaster, numbers, ₪) keeps Cormorant / Manrope.
+   Arabic letters fall through to the Arabic font. Never fake an italic on Arabic. */
+html[dir="rtl"] body { font-family: "Manrope", var(--ar-sans), sans-serif; font-synthesis: none; }
+html[dir="rtl"] .font-serif { font-family: "Cormorant Garamond", var(--ar-serif), serif; }
+html[dir="rtl"] .font-sans { font-family: "Manrope", var(--ar-sans), sans-serif; }
+
+/* Letter-spacing breaks Arabic joining; uppercase does nothing for Arabic. Sizes nudged so Arabic stays legible. */
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .button-primary,
+html[dir="rtl"] .button-outline,
+html[dir="rtl"] [class*="tracking-"] { letter-spacing: 0 !important; }
+html[dir="rtl"] .eyebrow { font-size: 0.78rem; font-weight: 500; }
+html[dir="rtl"] .button-primary,
+html[dir="rtl"] .button-outline { font-size: 0.82rem; font-weight: 500; }
+html[dir="rtl"] [class*="text-[0.5"],
+html[dir="rtl"] [class*="text-[0.6"] { font-size: 0.78rem !important; }
+
+/* Arabic needs taller lines than Cormorant's tight display leading */
+html[dir="rtl"] h1.font-serif { line-height: 1.12 !important; }
+html[dir="rtl"] h2.font-serif, html[dir="rtl"] h3.font-serif { line-height: 1.3 !important; }
+html[dir="rtl"] .font-serif.text-\[1\.35rem\] { line-height: 1.45; }
+
+/* Mirror the physical positions Lovable uses */
+html[dir="rtl"] .left-3 { left: auto; right: calc(var(--spacing) * 3); }
+html[dir="rtl"] .right-3 { right: auto; left: calc(var(--spacing) * 3); }
+html[dir="rtl"] .left-5 { left: auto; right: calc(var(--spacing) * 5); }
+html[dir="rtl"] .right-0 { right: auto; left: 0; }
+html[dir="rtl"] .right-8 { right: auto; left: calc(var(--spacing) * 8); }
+html[dir="rtl"] .right-\[-10\%\] { right: auto; left: -10%; }
+html[dir="rtl"] .text-right { text-align: left; }
+html[dir="rtl"] .pl-3 { padding-left: 0; padding-right: calc(var(--spacing) * 3); }
+html[dir="rtl"] .pr-6 { padding-right: 0; padding-left: calc(var(--spacing) * 6); }
+html[dir="rtl"] .border-l-2 { border-left-width: 0; border-right-width: 2px; border-right-style: solid; }
+html[dir="rtl"] .after\:origin-left::after { transform-origin: right; }
+html[dir="rtl"] .group:hover .group-hover\:translate-x-0\.5 { --tw-translate-x: calc(var(--spacing) * -0.5); }
+html[dir="rtl"] .rotate-90-flip { rotate: 90deg; }
+
+/* Arrows point the reading way */
+html[dir="rtl"] .lucide-arrow-right,
+html[dir="rtl"] .lucide-arrow-left,
+html[dir="rtl"] .lucide-arrow-up-right,
+html[dir="rtl"] .lucide-arrow-down-right { scale: -1 1; }
+
+/* Light motes: small specks of warm light drifting slowly upward. Soft, no stars, no flashing. */
+.hero-particle, .mote {
+  --o: .32;
+  width: 3px !important; height: 3px !important;
+  border-radius: 50%;
+  background: #a8896b !important;
+  box-shadow: 0 0 3px 1px rgba(168, 137, 107, .3), 0 0 8px 2px rgba(168, 137, 107, .12);
+  opacity: 0;
+  pointer-events: none;
+  animation: mote-drift 42s linear infinite, mote-glint 6s ease-in-out infinite;
+}
+.hero-particle { animation: mote-drift 42s linear infinite, mote-glint 6s ease-in-out infinite !important; }
+.hero-particle:nth-child(2n), .mote:nth-child(2n) { width: 2px !important; height: 2px !important; --o: .28; }
+.hero-particle:nth-child(3n), .mote:nth-child(3n) { width: 4px !important; height: 4px !important; --o: .24; }
+.hero-particle:nth-child(5n), .mote:nth-child(5n) { --o: .4; }
+@keyframes mote-drift {
+  0%   { transform: translate3d(0, 0, 0);          opacity: 0; }
+  15%  {                                            opacity: var(--o); }
+  50%  { transform: translate3d(14px, -90px, 0);  opacity: var(--o); }
+  85%  {                                            opacity: var(--o); }
+  100% { transform: translate3d(-8px, -180px, 0); opacity: 0; }
+}
+/* a soft, slow glimmer: the speck swells a little and glows warmer, then settles */
+@keyframes mote-glint {
+  0%, 100% { scale: 1;   filter: brightness(1); }
+  50%      { scale: 1.7; filter: brightness(1.12) drop-shadow(0 0 3px rgba(190, 160, 125, .7)); }
+}
+.mote-field { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+.mote { position: absolute; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-particle, .mote { animation: none !important; opacity: calc(var(--o) * .6); }
+}
+
+/* Arabic words run wider than Cormorant: keep the hero title on two lines like Lovable */
+html[dir="rtl"] h1.font-serif { font-size: clamp(3rem, 6vw, 5.4rem) !important; }
+
+/* ===== Hero refinement: clean ivory background, no specks, no frame behind the products ===== */
+main > section:first-of-type {
+  background:
+    radial-gradient(60% 55% at 30% 45%, rgba(255, 252, 246, .9), rgba(255, 252, 246, 0) 70%),
+    radial-gradient(45% 40% at 78% 30%, rgba(240, 229, 212, .35), rgba(240, 229, 212, 0) 70%),
+    #F8F5F0 !important;
+}
+/* the large grey glow and the two arch shapes behind the products */
+main > section:first-of-type > .blur-3xl,
+.max-w-\[39rem\].self-end > div.absolute { display: none !important; }
+/* blend the photo into the ivory: its light backdrop multiplies away, its edges fade out softly */
+.max-w-\[39rem\].self-end > img {
+  mix-blend-mode: multiply;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 7%, #000 100%);
+  mask-composite: intersect;
+}
+
+/* 6 categories after removing Copy One / Copymaster: 3 per row on desktop */
+@media (min-width: 48rem) { .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
