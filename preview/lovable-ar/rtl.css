@@ -78,3 +78,58 @@ html[dir="rtl"] .lucide-arrow-down-right { scale: -1 1; }
 
 /* Arabic words run wider than Cormorant: keep the hero title on two lines like Lovable */
 html[dir="rtl"] h1.font-serif { font-size: clamp(3rem, 6vw, 5.4rem) !important; }
+
+/* ===== Hero entrance: the still life settles into place, soft light passes once, then everything is still ===== */
+.max-w-\[39rem\].self-end { --ease: cubic-bezier(0.22, 1, 0.36, 1); isolation: isolate; }
+
+/* arches behind the product draw in first */
+html.hero-go .max-w-\[39rem\].self-end > div.absolute {
+  animation: arch-in 1.6s var(--ease) both;
+}
+html.hero-go .max-w-\[39rem\].self-end > div.absolute:nth-child(2) { animation-delay: .15s; }
+@keyframes arch-in { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+
+/* the arrangement floats up and settles, with a slow camera push-in */
+html.hero-go .max-w-\[39rem\].self-end > img {
+  animation: still-life-in 2.4s var(--ease) .25s both;
+  transform-origin: 50% 85%;
+}
+@keyframes still-life-in {
+  0%   { opacity: 0; transform: translateY(34px) scale(1.07); filter: blur(6px) brightness(1.04); }
+  55%  { opacity: 1; filter: blur(0) brightness(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: none; }
+}
+
+/* soft window light drifts across once, then is gone */
+.max-w-\[39rem\].self-end::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 248, 236, .55) 47%, rgba(255, 248, 236, .18) 55%, transparent 68%);
+  mix-blend-mode: soft-light;
+  transform: translateX(-120%); opacity: 0;
+  animation: none;
+}
+html.hero-go .max-w-\[39rem\].self-end::after {
+  animation: light-pass 2.6s ease-in-out 1.3s both;
+}
+@keyframes light-pass {
+  0% { transform: translateX(-120%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+
+/* text arrives just after, line by line */
+html.hero-go .relative.z-10.max-w-xl > * { animation: text-in 1.1s var(--ease, cubic-bezier(0.22,1,0.36,1)) both; }
+html.hero-go .relative.z-10.max-w-xl > :nth-child(1) { animation-delay: .5s; }
+html.hero-go .relative.z-10.max-w-xl > :nth-child(2) { animation-delay: .65s; }
+html.hero-go .relative.z-10.max-w-xl > :nth-child(3) { animation-delay: .85s; }
+html.hero-go .relative.z-10.max-w-xl > :nth-child(4) { animation-delay: 1s; }
+html.hero-go .relative.z-10.max-w-xl > :nth-child(5) { animation-delay: 1.15s; }
+@keyframes text-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .max-w-\[39rem\].self-end > *, .max-w-\[39rem\].self-end::after, html.hero-go .relative.z-10.max-w-xl > * { animation: none !important; }
+  .max-w-\[39rem\].self-end::after { display: none; }
+}
+
+html.hero-wait .max-w-\[39rem\].self-end > *, html.hero-wait .relative.z-10.max-w-xl > * { opacity: 0; }
