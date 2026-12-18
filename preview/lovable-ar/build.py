@@ -228,8 +228,45 @@ def link(m):
     return 'href="#"'
 
 
+
+# ---- Copy One / Copymaster are not categories (decided 2026-12-18): a product's description says if it is a copy
+def drop_el(h, start_pat, tag):
+    """Remove every element whose opening tag matches start_pat, including its nested children."""
+    while True:
+        m = re.search(start_pat, h)
+        if not m:
+            return h
+        depth, pos = 0, m.start()
+        for t in re.finditer(rf"<{tag}\b|</{tag}>", h[pos:]):
+            depth += -1 if t.group(0).startswith("</") else 1
+            if depth == 0:
+                h = h[:pos] + h[pos + t.end():]
+                break
+        else:
+            return h
+
+def drop_copy_categories(h):
+    h = drop_el(h, r'<a class="group block" href="/shop\?category=Copy(?:master|\+One)"', "a")   # homepage category cards
+    h = drop_el(h, r'<li><a [^>]*href="/shop\?category=Copy(?:master|\+One)"', "li")              # footer links
+    h = re.sub(r'<button aria-pressed="false"[^>]*>Copy(?:master| One)</button>', "", h)           # shop filter chips
+    for slug in ("copymaster-signature-box", "copy-one-everyday-set"):                              # their sample products
+        i = h.find(f'href="/product/{slug}"')
+        if i != -1:
+            start, depth = h.rfind("<article", 0, i), 0
+            for t in re.finditer(r"<article\b|</article>", h[start:]):
+                depth += -1 if t.group(0).startswith("</") else 1
+                if depth == 0:
+                    h = h[:start] + h[start + t.end():]
+                    break
+    h = h.replace('<p>12<!-- --> sample <!-- -->pieces</p>', '<p>10<!-- --> sample <!-- -->pieces</p>')
+    # 6 categories: 3 per row on desktop instead of 4
+    h = h.replace('<div class="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-5 md:gap-y-10">',
+                  '<div class="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-5 md:gap-y-10">', 1)
+    return h
+
 for src, out in PAGES.items():
     h = (HERE / src).read_text(encoding="utf-8")
+    h = drop_copy_categories(h)
     h = re.sub(r"<script\b.*?</script>", "", h, flags=re.S)
     h = re.sub(r'<link[^>]*rel="(modulepreload|preload)"[^>]*>', "", h)
     h = re.sub(r'<aside[^>]*Edit with Lovable.*?</aside>', "", h, flags=re.S)

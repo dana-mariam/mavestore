@@ -116,3 +116,6 @@ main > section:first-of-type > .blur-3xl,
     linear-gradient(to bottom, transparent 0, #000 7%, #000 100%);
   mask-composite: intersect;
 }
+
+/* 6 categories after removing Copy One / Copymaster: 3 per row on desktop */
+@media (min-width: 48rem) { .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

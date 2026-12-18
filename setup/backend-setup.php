@@ -10,13 +10,12 @@ function mave_ul( $items ) {
 }
 
 // 1. Categories (Arabic names, English slugs for clean links)
+// Copy One / Copymaster are NOT categories: the product description says if it is a copy.
 $cats = array(
 	'bags'          => 'حقائب',
 	'beauty-makeup' => 'مكياج وجمال',
 	'accessories'   => 'إكسسوارات',
 	'shawls-scarves'=> 'شالات وأوشحة',
-	'copymaster'    => 'Copymaster',
-	'copy-one'      => 'Copy One',
 	'cups-drinkware'=> 'أكواب',
 	'lifestyle-gifts'=> 'هدايا ولايف ستايل',
 );
