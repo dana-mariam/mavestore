@@ -1,0 +1,80 @@
+/* MAVE — Arabic / RTL layer on top of Lovable's own styles.css (unchanged).
+   Only what Arabic needs: direction, Arabic glyph fonts, no letter-spacing, room for Arabic line heights. */
+
+:root {
+  --ar-serif: "Amiri";
+  --ar-sans: "Readex Pro";
+}
+html[data-font="2"] { --ar-serif: "Noto Naskh Arabic"; --ar-sans: "IBM Plex Sans Arabic"; }
+html[data-font="3"] { --ar-serif: "El Messiri"; --ar-sans: "Tajawal"; }
+
+/* Lovable fonts stay first: Latin (MAVE, Copymaster, numbers, ₪) keeps Cormorant / Manrope.
+   Arabic letters fall through to the Arabic font. Never fake an italic on Arabic. */
+html[dir="rtl"] body { font-family: "Manrope", var(--ar-sans), sans-serif; font-synthesis: none; }
+html[dir="rtl"] .font-serif { font-family: "Cormorant Garamond", var(--ar-serif), serif; }
+html[dir="rtl"] .font-sans { font-family: "Manrope", var(--ar-sans), sans-serif; }
+
+/* Letter-spacing breaks Arabic joining; uppercase does nothing for Arabic. Sizes nudged so Arabic stays legible. */
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .button-primary,
+html[dir="rtl"] .button-outline,
+html[dir="rtl"] [class*="tracking-"] { letter-spacing: 0 !important; }
+html[dir="rtl"] .eyebrow { font-size: 0.78rem; font-weight: 500; }
+html[dir="rtl"] .button-primary,
+html[dir="rtl"] .button-outline { font-size: 0.82rem; font-weight: 500; }
+html[dir="rtl"] [class*="text-[0.5"],
+html[dir="rtl"] [class*="text-[0.6"] { font-size: 0.78rem !important; }
+
+/* Arabic needs taller lines than Cormorant's tight display leading */
+html[dir="rtl"] h1.font-serif { line-height: 1.12 !important; }
+html[dir="rtl"] h2.font-serif, html[dir="rtl"] h3.font-serif { line-height: 1.3 !important; }
+html[dir="rtl"] .font-serif.text-\[1\.35rem\] { line-height: 1.45; }
+
+/* Mirror the physical positions Lovable uses */
+html[dir="rtl"] .left-3 { left: auto; right: calc(var(--spacing) * 3); }
+html[dir="rtl"] .right-3 { right: auto; left: calc(var(--spacing) * 3); }
+html[dir="rtl"] .left-5 { left: auto; right: calc(var(--spacing) * 5); }
+html[dir="rtl"] .right-0 { right: auto; left: 0; }
+html[dir="rtl"] .right-8 { right: auto; left: calc(var(--spacing) * 8); }
+html[dir="rtl"] .right-\[-10\%\] { right: auto; left: -10%; }
+html[dir="rtl"] .text-right { text-align: left; }
+html[dir="rtl"] .pl-3 { padding-left: 0; padding-right: calc(var(--spacing) * 3); }
+html[dir="rtl"] .pr-6 { padding-right: 0; padding-left: calc(var(--spacing) * 6); }
+html[dir="rtl"] .border-l-2 { border-left-width: 0; border-right-width: 2px; border-right-style: solid; }
+html[dir="rtl"] .after\:origin-left::after { transform-origin: right; }
+html[dir="rtl"] .group:hover .group-hover\:translate-x-0\.5 { --tw-translate-x: calc(var(--spacing) * -0.5); }
+html[dir="rtl"] .rotate-90-flip { rotate: 90deg; }
+
+/* Arrows point the reading way */
+html[dir="rtl"] .lucide-arrow-right,
+html[dir="rtl"] .lucide-arrow-left,
+html[dir="rtl"] .lucide-arrow-up-right,
+html[dir="rtl"] .lucide-arrow-down-right { scale: -1 1; }
+
+/* Light motes: very small, slow, faint — no stars, no sparkle */
+.hero-particle {
+  width: 2px !important;
+  height: 2px !important;
+  opacity: 0.32 !important;
+  background: color-mix(in oklab, var(--color-champagne) 80%, white) !important;
+  box-shadow: 0 0 6px 1px color-mix(in oklab, var(--color-champagne) 45%, transparent);
+  animation: mote-float 26s ease-in-out infinite alternate !important;
+}
+.hero-particle:nth-child(3n) { width: 1.5px !important; height: 1.5px !important; opacity: 0.22 !important; animation-duration: 34s !important; }
+.hero-particle:nth-child(4n) { opacity: 0.16 !important; animation-duration: 30s !important; }
+@keyframes mote-float {
+  0%   { transform: translate3d(0, 0, 0); }
+  50%  { transform: translate3d(-6px, -22px, 0); }
+  100% { transform: translate3d(5px, -40px, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-particle { animation: none !important; } }
+
+/* Review-only font switcher (not part of the store) */
+.font-switch { position: fixed; z-index: 60; bottom: 16px; left: 16px; display: flex; gap: 4px; align-items: center;
+  background: #fff; border: 1px solid var(--color-border); padding: 6px 8px; font: 500 12px "Readex Pro", sans-serif;
+  box-shadow: 0 8px 24px -12px rgba(0,0,0,.25); direction: rtl; }
+.font-switch button { border: 1px solid var(--color-border); background: none; padding: 3px 9px; cursor: pointer; font: inherit; }
+.font-switch button[aria-pressed="true"] { background: var(--color-primary); color: var(--color-primary-foreground); }
+
+/* Arabic words run wider than Cormorant: keep the hero title on two lines like Lovable */
+html[dir="rtl"] h1.font-serif { font-size: clamp(3rem, 6vw, 5.4rem) !important; }
