@@ -103,4 +103,14 @@ update_option( 'woocommerce_email_background_color', '#F8F5F0' );
 update_option( 'woocommerce_email_body_background_color', '#FFFFFF' );
 update_option( 'woocommerce_email_text_color', '#594638' );
 update_option( 'woocommerce_email_footer_text', 'MAVE · شكراً لتسوّقكم معنا' );
+
+// 6. Prices in whole shekels, as in the design (69 ₪, not 69.00 ₪)
+update_option( 'woocommerce_price_num_decimals', 0 );
+
+// 7. Checkout: sell and deliver only to the delivery zone's countries, phone required (orders are confirmed by phone)
+update_option( 'woocommerce_allowed_countries', 'specific' );
+update_option( 'woocommerce_specific_allowed_countries', array( 'PS', 'IL' ) );
+update_option( 'woocommerce_ship_to_countries', '' ); // = same as selling countries
+update_option( 'woocommerce_checkout_phone_field', 'required' );
+update_option( 'woocommerce_enable_coupons', 'no' ); // no coupons for now (turn on from WooCommerce settings if needed)
 echo "done\n";

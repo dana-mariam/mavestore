@@ -1,0 +1,154 @@
+/*
+ * MAVE theme layer: WooCommerce's own markup (forms, cart, checkout, notices) dressed in the design's style.
+ * Design tokens (colours, fonts) come from lovable.css; Arabic fonts and RTL from rtl.css.
+ */
+
+/* ---------- Header pieces ---------- */
+.mave-dropdown > summary::-webkit-details-marker { display: none; }
+.mave-dropdown:not([open]) > div { display: none; }
+.mave-menu.is-open, #mave-search.is-open { display: block; }
+.mave-menu > div { right: 0 !important; left: auto !important; box-shadow: -12px 0 40px rgb(0 0 0 / .08); } /* drawer opens on the same side as its button */
+.mave-cart-count.hidden { display: none; }
+
+/* ---------- Product page: add-to-cart form ---------- */
+.mave-buy form.cart { display: flex; flex-wrap: wrap; gap: .75rem; align-items: stretch; margin: 0; }
+.mave-buy form.variations_form { display: block; }
+.mave-buy .quantity { display: flex; height: 3.25rem; border: 1px solid var(--border); }
+.mave-buy .quantity input.qty {
+	width: 4.5rem; height: 100%; border: 0; background: transparent; text-align: center;
+	font-size: .875rem; -moz-appearance: textfield;
+}
+.mave-buy .quantity input::-webkit-inner-spin-button,
+.mave-buy .quantity input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.mave-qty-btn { width: 2.75rem; display: flex; align-items: center; justify-content: center; transition: color .2s; }
+.mave-qty-btn:hover { color: var(--champagne, #b08d63); }
+.mave-buy .single_add_to_cart_button,
+.mave-wc .button, .mave-wc button.button, .mave-wc a.button, .mave-wc input.button,
+.mave-wc #place_order, .mave-wc .checkout-button {
+	display: inline-flex; flex: 1; min-height: 3.25rem; align-items: center; justify-content: center; gap: .5rem;
+	padding: 0 1.75rem; border: 1px solid var(--primary); border-radius: 0;
+	background: var(--primary); color: var(--primary-foreground);
+	font: 600 .68rem/1 inherit; letter-spacing: 0; text-transform: uppercase; cursor: pointer;
+	transition: background .3s, color .3s;
+}
+.mave-buy .single_add_to_cart_button:hover,
+.mave-wc .button:hover, .mave-wc #place_order:hover, .mave-wc .checkout-button:hover {
+	background: transparent; color: var(--primary);
+}
+.mave-buy .single_add_to_cart_button.disabled { opacity: .45; cursor: not-allowed; }
+.mave-buy .stock { width: 100%; margin: 0 0 .5rem; font-size: .75rem; color: var(--muted-foreground); }
+.mave-buy .stock.out-of-stock { color: #a2463c; }
+.mave-buy table.variations { width: 100%; margin-bottom: 1rem; border-collapse: collapse; }
+.mave-buy table.variations th, .mave-buy table.variations td { display: block; padding: 0 0 .5rem; text-align: right; }
+.mave-buy table.variations label { font-size: .68rem; font-weight: 600; text-transform: uppercase; }
+.mave-buy table.variations select,
+.mave-wc select, .mave-wc input.input-text, .mave-wc textarea {
+	width: 100%; min-height: 3rem; padding: .6rem .9rem; border: 1px solid var(--input, var(--border));
+	border-radius: 0; background: var(--card, #fff); color: inherit; font: inherit; font-size: .875rem;
+}
+.mave-wc textarea { min-height: 6rem; }
+.mave-buy .reset_variations { font-size: .7rem; text-decoration: underline; }
+.mave-buy .woocommerce-variation-add-to-cart { display: flex; flex-wrap: wrap; gap: .75rem; }
+.mave-buy .woocommerce-variation-price { margin-bottom: .75rem; }
+
+/* Added-to-cart link on cards after quick add */
+.added_to_cart.wc-forward {
+	display: block; margin-top: .5rem; text-align: center; font-size: .62rem; font-weight: 600;
+	text-transform: uppercase; color: var(--champagne, #b08d63); text-decoration: underline;
+}
+.add_to_cart_button.loading { opacity: .6; pointer-events: none; }
+
+/* ---------- Notices ---------- */
+.woocommerce-notices-wrapper:empty { display: none; }
+.woocommerce-message, .woocommerce-info, .woocommerce-error {
+	list-style: none; margin: 0 0 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--border);
+	border-right: 3px solid var(--champagne, #b08d63); background: var(--secondary);
+	display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; font-size: .85rem;
+}
+.woocommerce-error { border-right-color: #a2463c; }
+.woocommerce-message::before, .woocommerce-info::before, .woocommerce-error::before { content: none !important; }
+.woocommerce-message .button, .woocommerce-info .button {
+	order: 2; font-size: .62rem; font-weight: 600; text-transform: uppercase; text-decoration: underline;
+}
+
+/* ---------- Pagination ---------- */
+.mave-pagination ul { display: flex; justify-content: center; gap: .4rem; list-style: none; padding: 0; border: 0 !important; }
+.mave-pagination li { border: 0 !important; }
+.mave-pagination a, .mave-pagination span {
+	display: flex; min-width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center;
+	border: 1px solid var(--border); font-size: .8rem;
+}
+.mave-pagination .current { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+
+/* ---------- Plain pages: cart, checkout, account, policies ---------- */
+.mave-page-head { border-bottom: 1px solid var(--border); background: color-mix(in oklab, var(--secondary) 55%, transparent); }
+.mave-prose { font-size: .925rem; line-height: 1.9; color: var(--muted-foreground); }
+.mave-prose h2, .mave-prose h3 { margin: 2rem 0 .75rem; color: var(--foreground); font-family: var(--font-serif, "Cormorant Garamond"), var(--ar-serif); font-size: 1.6rem; }
+.mave-prose p, .mave-prose ul, .mave-prose ol { margin-bottom: 1rem; }
+.mave-prose ul { list-style: disc; padding-right: 1.25rem; }
+.mave-prose a { color: var(--foreground); text-decoration: underline; }
+
+.mave-wc { font-size: .875rem; }
+.mave-wc table.shop_table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); border-radius: 0; }
+.mave-wc table.shop_table th, .mave-wc table.shop_table td { padding: 1rem; border-top: 1px solid var(--border); text-align: right; vertical-align: middle; }
+.mave-wc table.shop_table th { font-size: .66rem; font-weight: 600; text-transform: uppercase; }
+.mave-wc table.shop_table img { width: 4.5rem; height: auto; }
+.mave-wc td.product-name a { font-family: var(--font-serif, "Cormorant Garamond"), var(--ar-serif); font-size: 1.15rem; }
+.mave-wc a.remove { font-size: 1.25rem; color: var(--muted-foreground) !important; }
+.mave-wc a.remove:hover { background: none !important; color: #a2463c !important; }
+.mave-wc .quantity input.qty { width: 4.5rem; min-height: 2.5rem; border: 1px solid var(--border); text-align: center; background: transparent; }
+.mave-wc td.actions .button { flex: none; }
+.mave-wc .cart-collaterals, .mave-wc .cart_totals { width: 100%; max-width: 30rem; margin-top: 2.5rem; float: none !important; }
+.mave-wc .cart_totals h2, .mave-wc h3, .mave-wc .woocommerce-billing-fields h3 {
+	margin-bottom: 1rem; font-family: var(--font-serif, "Cormorant Garamond"), var(--ar-serif); font-size: 1.75rem; font-weight: 500;
+}
+.mave-wc .wc-proceed-to-checkout { padding: 1rem 0 0; }
+.mave-wc .checkout-button { width: 100%; }
+.mave-wc #shipping_method { list-style: none; padding: 0; margin: 0; }
+.mave-wc #shipping_method li { margin-bottom: .35rem; }
+.mave-wc .woocommerce-shipping-destination, .mave-wc .shipping-calculator-button { font-size: .75rem; color: var(--muted-foreground); }
+
+/* checkout */
+.mave-wc form.checkout { display: grid; gap: 2.5rem; }
+@media (min-width: 64rem) {
+	.mave-wc form.checkout { grid-template-columns: 1.1fr .9fr; align-items: start; }
+	.mave-wc #customer_details { grid-column: 1; grid-row: 1 / span 2; }
+	.mave-wc #order_review_heading, .mave-wc #order_review { grid-column: 2; }
+}
+.mave-wc .col2-set .col-1, .mave-wc .col2-set .col-2 { width: 100%; float: none; }
+.mave-wc .form-row { margin: 0 0 1rem; padding: 0; }
+.mave-wc .form-row label { display: block; margin-bottom: .35rem; font-size: .72rem; font-weight: 600; }
+.mave-wc .form-row .required { color: #a2463c; text-decoration: none; }
+.mave-wc .form-row-first, .mave-wc .form-row-last { width: 100%; float: none; }
+.mave-wc #order_review { padding: 1.5rem; background: var(--secondary); }
+.mave-wc #payment { background: transparent !important; border-radius: 0 !important; }
+.mave-wc #payment ul.payment_methods { padding: 0 0 1rem !important; border-bottom: 1px solid var(--border) !important; list-style: none; }
+.mave-wc #payment div.payment_box { background: var(--card, #fff) !important; color: var(--muted-foreground) !important; border-radius: 0 !important; }
+.mave-wc #payment div.payment_box::before { display: none; }
+.mave-wc #place_order { width: 100%; margin-top: 1rem; }
+.mave-wc .woocommerce-terms-and-conditions-wrapper { font-size: .75rem; color: var(--muted-foreground); }
+.mave-wc .select2-container .select2-selection--single { height: 3rem; border-radius: 0; border-color: var(--border); }
+.mave-wc .select2-container .select2-selection--single .select2-selection__rendered { line-height: 3rem; padding-right: .9rem; }
+.mave-wc .select2-container .select2-selection--single .select2-selection__arrow { height: 3rem; }
+
+/* order received */
+.mave-wc .woocommerce-thankyou-order-received { font-family: var(--font-serif, "Cormorant Garamond"), var(--ar-serif); font-size: 1.75rem; color: var(--foreground); margin-bottom: 1.5rem; }
+.mave-wc ul.order_details { display: flex; flex-wrap: wrap; gap: 1rem 2rem; list-style: none; padding: 1.25rem; margin-bottom: 2rem; background: var(--secondary); }
+.mave-wc ul.order_details li { font-size: .7rem; text-transform: uppercase; }
+.mave-wc ul.order_details strong { display: block; margin-top: .25rem; font-size: .9rem; text-transform: none; }
+
+/* my account */
+.mave-wc .woocommerce-MyAccount-navigation ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+.mave-wc .woocommerce-MyAccount-navigation a { display: block; padding: .5rem 1rem; border: 1px solid var(--border); font-size: .72rem; font-weight: 600; }
+.mave-wc .woocommerce-MyAccount-navigation .is-active a { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.mave-wc .woocommerce-MyAccount-navigation, .mave-wc .woocommerce-MyAccount-content { width: 100%; float: none; }
+
+/* ---------- Utilities the theme uses that the design's compiled CSS doesn't include ---------- */
+.min-w-\[13rem\] { min-width: 13rem; }
+.-top-0\.5 { top: -.125rem; }
+.-left-0\.5 { left: -.125rem; }
+.h-14 { height: 3.5rem; }
+.bg-foreground\/30 { background-color: color-mix(in oklab, var(--foreground) 30%, transparent); }
+.w-\[82\%\] { width: 82%; }
+.self-start { align-self: flex-start; }
+@media (min-width: 40rem) { .sm\:col-span-2 { grid-column: span 2 / span 2; } }
