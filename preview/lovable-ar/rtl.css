@@ -51,29 +51,38 @@ html[dir="rtl"] .lucide-arrow-left,
 html[dir="rtl"] .lucide-arrow-up-right,
 html[dir="rtl"] .lucide-arrow-down-right { scale: -1 1; }
 
-/* Light motes: tiny specks of light drifting slowly up through the background, like dust in sunlight.
-   Low opacity, soft glow, no stars, no sparkle, no flashing. */
-.hero-particle {
-  --o: .45;
-  width: 2px !important; height: 2px !important;
+/* Light motes: small specks of warm light drifting slowly upward. Soft, no stars, no flashing. */
+.hero-particle, .mote {
+  --o: .7;
+  width: 3px !important; height: 3px !important;
   border-radius: 50%;
-  background: #c8a26a !important;
-  box-shadow: 0 0 3px 1px rgba(200, 162, 106, .6), 0 0 9px 2px rgba(200, 162, 106, .22);
+  background: #c19659 !important;
+  box-shadow: 0 0 4px 1px rgba(193, 150, 89, .7), 0 0 12px 3px rgba(193, 150, 89, .28);
   opacity: 0;
   pointer-events: none;
-  animation: mote-drift 38s linear infinite !important;
+  animation: mote-drift 42s linear infinite, mote-glint 6s ease-in-out infinite;
 }
-.hero-particle:nth-child(2n) { width: 1.5px !important; height: 1.5px !important; --o: .35; animation-duration: 46s !important; }
-.hero-particle:nth-child(3n) { width: 2.5px !important; height: 2.5px !important; --o: .3; animation-duration: 54s !important; }
-.hero-particle:nth-child(5n) { --o: .55; animation-duration: 42s !important; }
+.hero-particle { animation: mote-drift 42s linear infinite, mote-glint 6s ease-in-out infinite !important; }
+.hero-particle:nth-child(2n), .mote:nth-child(2n) { width: 2px !important; height: 2px !important; --o: .6; }
+.hero-particle:nth-child(3n), .mote:nth-child(3n) { width: 4px !important; height: 4px !important; --o: .5; }
+.hero-particle:nth-child(5n), .mote:nth-child(5n) { --o: .85; }
 @keyframes mote-drift {
-  0%   { transform: translate3d(0, 0, 0);        opacity: 0; }
-  15%  {                                          opacity: var(--o); }
-  50%  { transform: translate3d(10px, -60px, 0); opacity: var(--o); }
-  85%  {                                          opacity: var(--o); }
-  100% { transform: translate3d(-6px, -120px, 0); opacity: 0; }
+  0%   { transform: translate3d(0, 0, 0);          opacity: 0; }
+  15%  {                                            opacity: var(--o); }
+  50%  { transform: translate3d(14px, -90px, 0);  opacity: var(--o); }
+  85%  {                                            opacity: var(--o); }
+  100% { transform: translate3d(-8px, -180px, 0); opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .hero-particle { animation: none !important; opacity: var(--o) !important; } }
+/* a soft, slow glimmer: the speck swells a little and glows warmer, then settles */
+@keyframes mote-glint {
+  0%, 100% { scale: 1;   filter: brightness(1); }
+  50%      { scale: 1.7; filter: brightness(1.35) drop-shadow(0 0 3px rgba(225, 190, 130, .9)); }
+}
+.mote-field { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+.mote { position: absolute; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-particle, .mote { animation: none !important; opacity: calc(var(--o) * .6); }
+}
 
 /* Review-only font switcher (not part of the store) */
 .font-switch { position: fixed; z-index: 60; bottom: 16px; left: 16px; display: flex; gap: 4px; align-items: center;

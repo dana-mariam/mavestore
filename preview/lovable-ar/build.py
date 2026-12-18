@@ -174,6 +174,14 @@ EXTRA_MOTES = "".join(
                     (68, 26, 12), (79, 58, 5), (84, 9, 17), (91, 82, 26), (23, 30, 11), (71, 90, 8)]
 )
 
+# Page-wide light motes (homepage only): fixed layer, never blocks clicks
+_rng = __import__("random").Random(7)
+MOTE_FIELD = '<div class="mote-field" aria-hidden="true">' + "".join(
+    f'<span class="mote" style="left:{_rng.uniform(2, 98):.1f}%;top:{_rng.uniform(4, 98):.1f}%;'
+    f'animation-delay:-{_rng.uniform(0, 50):.1f}s,-{_rng.uniform(0, 7):.1f}s;animation-duration:{_rng.uniform(34, 56):.0f}s,{_rng.uniform(4.5, 8):.1f}s"></span>'
+    for _ in range(46)
+) + "</div>"
+
 FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500'
          '&family=Manrope:wght@400;500;600&family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;500;600'
          '&family=Noto+Naskh+Arabic:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600'
@@ -240,6 +248,8 @@ for src, out in PAGES.items():
     # Removed by request: the "A little inspiration, daily" gallery section
     h = re.sub(r'<section(?:(?!<section).)*?(?:A little inspiration, daily|إلهام صغير، كل يوم).*?</section>', '', h, count=1, flags=re.S)
     h = h.replace('<span class="hero-particle"', EXTRA_MOTES + '<span class="hero-particle"', 1)
+    if out == "index.html":
+        h = h.replace("</body>", MOTE_FIELD + "</body>", 1)
     h = h.replace("</body>", TAIL + "</body>", 1)
     (HERE / out).write_text(h, encoding="utf-8")
     body = re.sub(r"<(script|style)\b.*?</\1>", "", h, flags=re.S)
