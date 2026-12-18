@@ -53,19 +53,19 @@ html[dir="rtl"] .lucide-arrow-down-right { scale: -1 1; }
 
 /* Light motes: small specks of warm light drifting slowly upward. Soft, no stars, no flashing. */
 .hero-particle, .mote {
-  --o: .4;
+  --o: .5;
   width: 3px !important; height: 3px !important;
   border-radius: 50%;
-  background: #d9c6a5 !important;
-  box-shadow: 0 0 3px 1px rgba(255, 252, 245, .95), 0 0 10px 3px rgba(217, 198, 165, .35);
+  background: #a8896b !important;
+  box-shadow: 0 0 3px 1px rgba(168, 137, 107, .45), 0 0 9px 2px rgba(168, 137, 107, .18);
   opacity: 0;
   pointer-events: none;
   animation: mote-drift 42s linear infinite, mote-glint 6s ease-in-out infinite;
 }
 .hero-particle { animation: mote-drift 42s linear infinite, mote-glint 6s ease-in-out infinite !important; }
-.hero-particle:nth-child(2n), .mote:nth-child(2n) { width: 2px !important; height: 2px !important; --o: .35; }
-.hero-particle:nth-child(3n), .mote:nth-child(3n) { width: 4px !important; height: 4px !important; --o: .3; }
-.hero-particle:nth-child(5n), .mote:nth-child(5n) { --o: .5; }
+.hero-particle:nth-child(2n), .mote:nth-child(2n) { width: 2px !important; height: 2px !important; --o: .45; }
+.hero-particle:nth-child(3n), .mote:nth-child(3n) { width: 4px !important; height: 4px !important; --o: .38; }
+.hero-particle:nth-child(5n), .mote:nth-child(5n) { --o: .6; }
 @keyframes mote-drift {
   0%   { transform: translate3d(0, 0, 0);          opacity: 0; }
   15%  {                                            opacity: var(--o); }
@@ -76,7 +76,7 @@ html[dir="rtl"] .lucide-arrow-down-right { scale: -1 1; }
 /* a soft, slow glimmer: the speck swells a little and glows warmer, then settles */
 @keyframes mote-glint {
   0%, 100% { scale: 1;   filter: brightness(1); }
-  50%      { scale: 1.7; filter: brightness(1.12) drop-shadow(0 0 3px rgba(255, 250, 238, .95)); }
+  50%      { scale: 1.7; filter: brightness(1.12) drop-shadow(0 0 3px rgba(190, 160, 125, .7)); }
 }
 .mote-field { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
 .mote { position: absolute; }
