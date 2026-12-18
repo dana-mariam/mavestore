@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAVE — تفاصيل صغيرة، مختارة بعناية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F8F5F0; --beige:#E8DCCF; --champagne:#B79A72; --mocha:#594638; --white:#fff;
+  --muted:rgba(89,70,56,.72); --line:rgba(89,70,56,.15);
+  --serif:"Amiri","Cormorant Garamond",serif;
+  --sans:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--mocha);font-family:var(--sans);font-weight:400;line-height:1.8;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(20px,4vw,40px)}
+/* Arabic must never get letter-spacing: it breaks letter joining */
+.eyebrow{font-size:13px;font-weight:500;color:var(--champagne);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:32px;height:1px;background:currentColor}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:400;line-height:1.35}
+.accent{color:var(--champagne)}
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--mocha);color:var(--ivory);padding:15px 28px;font-size:14px;font-weight:500;transition:background .2s}
+.btn:hover{background:#463629}
+.btn .arr{transform:scaleX(-1)}
+.link{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;border-bottom:1px solid var(--line);padding-bottom:4px}
+.link:hover{border-color:var(--mocha)}
+
+/* Top bar + header */
+.topbar{background:var(--beige);text-align:center;font-size:12.5px;padding:7px 12px}
+header{position:sticky;top:0;z-index:20;background:rgba(248,245,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px}
+.nav{display:flex;gap:30px;font-size:14px}
+.nav a,.nav button{padding:6px 0;border-bottom:1px solid transparent}
+.nav a:hover,.nav button:hover{border-color:var(--champagne)}
+.logo img{height:62px;width:auto}
+.icons{display:flex;justify-content:flex-end;gap:18px}
+.icons button,.icons a{position:relative;display:grid;place-items:center;width:34px;height:34px}
+.icons svg{width:19px;height:19px;stroke:var(--mocha);fill:none;stroke-width:1.4}
+.badge{position:absolute;top:0;inset-inline-start:-2px;background:var(--mocha);color:var(--ivory);font-size:10px;min-width:16px;height:16px;border-radius:8px;display:grid;place-items:center}
+.menubtn{display:none}
+
+/* Hero */
+.hero{border-bottom:1px solid var(--line);overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:40px;min-height:640px;padding-block:56px}
+.hero h1{font-size:clamp(44px,6.4vw,86px);line-height:1.25;margin:22px 0 24px}
+.hero p.lead{font-size:17px;color:var(--muted);max-width:440px;margin-bottom:36px}
+.hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:28px}
+.hero-img{position:relative}
+.hero-img img{width:100%;height:auto}
+.hero-tag{position:absolute;bottom:18px;inset-inline-end:0;font-size:12.5px;color:var(--muted);background:var(--ivory);padding:8px 14px;border:1px solid var(--line)}
+.hero-note{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-block:14px}
+
+/* Section heads */
+section.block{padding-block:clamp(70px,9vw,112px)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
+.head h2{font-size:clamp(34px,4.6vw,58px);margin:12px 0 8px}
+.head p{color:var(--muted);font-size:15.5px}
+
+/* Categories */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px}
+.cat .ph{overflow:hidden;aspect-ratio:4/5;background:var(--beige)}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.cat:hover img{transform:scale(1.04)}
+.cat .cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.cat .cap .serif{font-size:23px}
+.cat .num{font-family:"Cormorant Garamond",serif;font-size:13px;color:var(--champagne)}
+
+/* Products */
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card .ph{position:relative;aspect-ratio:1/1.1;background:var(--white);overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.card:hover .ph img{transform:scale(1.04)}
+.heart{position:absolute;top:12px;inset-inline-end:12px;width:34px;height:34px;border-radius:50%;background:var(--white);display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.heart svg{width:16px;height:16px;stroke:var(--mocha);fill:none;stroke-width:1.5}
+.sale{position:absolute;top:14px;inset-inline-start:12px;background:var(--mocha);color:var(--ivory);font-size:11.5px;padding:3px 10px}
+.quick{position:absolute;inset-inline:12px;bottom:12px;background:var(--mocha);color:var(--ivory);font-size:13px;padding:11px;text-align:center;opacity:0;transform:translateY(8px);transition:.25s}
+.card:hover .quick,.card:focus-within .quick{opacity:1;transform:none}
+.card .info{text-align:center;padding-top:16px}
+.card .cat-l{font-size:12px;color:var(--champagne)}
+.card .name{font-family:var(--serif);font-size:20px;margin:4px 0 2px}
+.card .price{font-size:14.5px}
+.card .price s{display:inline-block;color:var(--muted);margin-inline-start:10px;font-size:13px}
+.bg-beige{background:var(--beige)}
+.bordered{border-block:1px solid var(--line)}
+
+/* Gifting */
+.gift{display:grid;grid-template-columns:1.15fr 1fr;min-height:600px}
+.gift .ph{position:relative}
+.gift .ph img{width:100%;height:100%;object-fit:cover}
+.gift .ph .tag{position:absolute;bottom:18px;inset-inline-start:18px;background:var(--ivory);font-size:12px;padding:6px 12px}
+.gift .txt{position:relative;background:var(--beige);padding:clamp(36px,6vw,72px);display:flex;flex-direction:column;justify-content:center}
+.gift .mark{position:absolute;top:24px;inset-inline-end:28px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:46px;color:rgba(183,154,114,.45)}
+.gift h2{font-size:clamp(36px,4.4vw,56px);margin:14px 0 20px}
+.gift p{color:var(--muted);max-width:380px;margin-bottom:34px}
+
+/* Experience */
+.quote{font-family:var(--serif);font-size:clamp(28px,4vw,50px);line-height:1.6;text-align:center;max-width:960px;margin:22px auto 64px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;border-top:1px solid var(--line);padding-top:48px;text-align:center}
+.pillars svg{width:22px;height:22px;stroke:var(--champagne);fill:none;stroke-width:1.3;margin:0 auto 12px}
+.pillars h3{font-size:23px;margin-bottom:6px}
+.pillars p{font-size:14px;color:var(--muted);max-width:280px;margin-inline:auto}
+
+/* Inspiration */
+.insp{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.insp a{aspect-ratio:1;overflow:hidden;background:var(--beige)}
+.insp img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.insp a:hover img{transform:scale(1.05)}
+
+/* Footer */
+footer{background:var(--mocha);color:var(--ivory)}
+.ft{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;padding-block:72px 56px}
+.ft .logo-f{height:70px;width:auto;filter:brightness(0) invert(.95) sepia(.2)}
+.ft .tagline{font-family:var(--serif);font-size:27px;margin:20px 0 10px;line-height:1.4}
+.ft p{font-size:14px;opacity:.75}
+.ft h4{font-size:13px;font-weight:500;color:var(--champagne);margin-bottom:18px}
+.ft ul{list-style:none;display:grid;gap:9px;font-size:14.5px}
+.ft ul a{opacity:.88}.ft ul a:hover{opacity:1;text-decoration:underline}
+.ft .care{display:inline-flex;margin-top:20px;font-size:13.5px;color:var(--champagne);gap:8px}
+.ft-bottom{border-top:1px solid rgba(248,245,240,.15);display:flex;justify-content:space-between;font-size:12.5px;opacity:.7;padding-block:22px}
+
+/* Light motes sit behind the content; sections with their own colour cover them */
+#motes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.topbar,header,main,footer{position:relative;z-index:1}
+header{position:sticky;z-index:20}
+
+/* Review notes */
+.note{display:inline-block;background:#fff3cd;color:#6b5100;border:1px dashed #d7b84a;font-size:12px;padding:2px 8px;border-radius:3px;font-family:var(--sans)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .cats,.products{grid-template-columns:repeat(2,1fr)}
+  .insp{grid-template-columns:repeat(3,1fr)}.insp a:nth-child(n+4){display:none}
+  .ft{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  .nav{display:none}.menubtn{display:grid}
+  .hdr{grid-template-columns:auto 1fr auto;height:68px}
+  .logo{justify-self:center}.logo img{height:48px}
+  .icons{gap:6px}.icons .hide-m{display:none}
+  .hero-in{grid-template-columns:1fr;min-height:0;padding-block:28px 40px;gap:18px}
+  .hero-img{order:-1}
+  .hero p.lead{font-size:16px}
+  .head{flex-direction:column;align-items:flex-start;margin-bottom:32px}
+  .gift{grid-template-columns:1fr}.gift .ph{aspect-ratio:4/3.4}
+  .pillars{grid-template-columns:1fr;gap:28px}
+  .hero-note span:last-child{display:none}
+}
+@media (max-width:520px){
+  .cats,.products{gap:18px 12px}
+  .cat .cap .serif{font-size:19px}
+  .card .name{font-size:17px}
+  .quick{opacity:1;transform:none;font-size:12px;padding:8px;inset-inline:8px;bottom:8px}
+  .ft{grid-template-columns:1fr;gap:32px}
+  .ft-bottom{flex-direction:column;gap:6px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">توصيل لكل الضفة الغربية · الدفع عند الاستلام</div>
+
+<header>
+  <div class="wrap hdr">
+    <nav class="nav" aria-label="القائمة الرئيسية">
+      <a href="#">المتجر</a>
+      <a href="#new">وصل حديثاً</a>
+      <a href="#loved">الأكثر مبيعاً</a>
+      <button aria-haspopup="true">الأقسام ⌄</button>
+    </nav>
+    <button class="menubtn icons" aria-label="القائمة"><svg viewBox="0 0 24 24" style="width:22px;height:22px;stroke:var(--mocha);fill:none;stroke-width:1.4"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <a href="#" class="logo" aria-label="MAVE الرئيسية"><img src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/a9bd5c0b-564f-4a4e-a3ac-3c0b67de6c18/MAVE-logo-transparent.png" alt="MAVE — حقائب وجمال"></a>
+    <div class="icons">
+      <button aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a href="#" class="hide-m" aria-label="حسابي"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a href="#" class="hide-m" aria-label="المفضّلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></a>
+      <button aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <div class="eyebrow">MAVE — اختيارات كل يوم</div>
+        <h1>تفاصيل صغيرة.<br><span class="accent">مختارة بعناية.</span></h1>
+        <p class="lead">اكتشفي الأزياء والجمال وأساسيات كل يوم، اللي بتخلّي كل يوم إلو طعم خاص.</p>
+        <div class="ctas">
+          <a href="#" class="btn">تسوّقي المجموعة <span class="arr">→</span></a>
+          <a href="#new" class="link">وصل حديثاً ←</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/2d65412e-37fd-4320-8f36-c7ddb11b36e7/hero-still-life.png" alt="حقيبة بلون الموكا وكوب عاجي وقطع مكياج وإكسسوارات ذهبية">
+        <span class="hero-tag">أزياء · جمال · حياة</span>
+      </div>
+    </div>
+    <div class="wrap hero-note"><span>01 — مختار ليومك</span><span>MAVE — حقائب وجمال</span></div>
+  </section>
+
+  <!-- Categories -->
+  <section class="block wrap" id="categories">
+    <div class="head">
+      <div>
+        <div class="eyebrow">تسوّقي حسب القسم</div>
+        <h2>جمالك، على طريقتك</h2>
+        <p>اختيارات لكل لحظة من يومك.</p>
+      </div>
+    </div>
+    <div class="cats">
+      <a class="cat" href="#"><div class="ph"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/bd8a2448-35f0-4cd0-b920-951516baf731/category-bags.webp" alt="قسم الحقائب"></div><div class="cap"><span class="serif">حقائب</span><span class="num">01</span></div></a>
+      <a class="cat" href="#"><div class="ph"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/73c79f59-79eb-4dc5-b18a-2198875fa6b4/category-beauty.webp" alt="قسم المكياج والجمال"></div><div class="cap"><span class="serif">مكياج وجمال</span><span class="num">02</span></div></a>
+      <a class="cat" href="#"><div class="ph"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/ded9f161-3212-4da1-9bff-dff0b2c16fda/category-accessories.webp" alt="قسم الإكسسوارات"></div><div class="cap"><span class="serif">إكسسوارات</span><span class="num">03</span></div></a>
+      <a class="cat" href="#"><div class="ph"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/88443747-c638-4053-9292-f00167ac6994/category-shawls.webp" alt="قسم الشالات والأوشحة"></div><div class="cap"><span class="serif">شالات وأوشحة</span><span class="num">04</span></div></a>
+      <a class="cat" href="#"><div class="ph"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/2d11f87e-7b3a-483d-9f49-72d0c42ba71a/category-copymaster.webp" alt="قسم Copymaster"></div><div class="cap"><span class="serif">Copymaster</span><span class="num">05</span></div></a>
+      <a class="cat" href="#"><div class="ph"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/fd2d05f2-84a9-4a3c-8e34-a31f9e8addec/category-copy-one.webp" alt="قسم Copy One"></div><div class="cap"><span class="serif">Copy One</span><span class="num">06</span></div></a>
+      <a class="cat" href="#"><div class="ph"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/2169b921-a11e-4b86-b6b5-58bec5767822/category-cups.webp" alt="قسم الأكواب"></div><div class="cap"><span class="serif">أكواب</span><span class="num">07</span></div></a>
+      <a class="cat" href="#"><div class="ph"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/0dfc7dc5-9812-4500-8106-cb2f4d926c1c/category-lifestyle.webp" alt="قسم الهدايا واللايف ستايل"></div><div class="cap"><span class="serif">هدايا ولايف ستايل</span><span class="num">08</span></div></a>
+    </div>
+  </section>
+
+  <!-- New arrivals -->
+  <section class="block bordered" id="new">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">وصل حديثاً</div>
+          <h2>جديد، ويستاهل الانتباه</h2>
+          <p>تفاصيل جديدة لخزانتك، ولروتين جمالك، ولبيتك.</p>
+        </div>
+        <a href="#" class="link">عرض الكل ←</a>
+      </div>
+      <div class="products">
+        <article class="card"><div class="ph"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/4f2d3ded-a9fc-45fa-b967-452251648a5e/product-seline-bag.webp" alt="حقيبة سيلين"><button class="heart" aria-label="أضيفي للمفضّلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="quick">أضيفي للسلة</button></div><div class="info"><div class="cat-l">حقائب</div><div class="name">حقيبة سيلين</div><div class="price"><bdi>269 ₪</bdi></div></div></article>
+        <article class="card"><div class="ph"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/53a0cf93-3288-4b9b-b396-04414f1b64e2/product-aurelia-scarf.webp" alt="وشاح أوريليا الساتان"><span class="sale">تخفيض</span><button class="heart" aria-label="أضيفي للمفضّلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="quick">أضيفي للسلة</button></div><div class="info"><div class="cat-l">شالات وأوشحة</div><div class="name">وشاح أوريليا الساتان</div><div class="price"><bdi>89 ₪</bdi><s><bdi>110 ₪</bdi></s></div></div></article>
+        <article class="card"><div class="ph"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/81b42764-50f1-4f0e-b095-93f2a7f9fe1d/product-luna-beauty.webp" alt="مجموعة لونا للجمال"><button class="heart" aria-label="أضيفي للمفضّلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="quick">أضيفي للسلة</button></div><div class="info"><div class="cat-l">مكياج وجمال</div><div class="name">مجموعة لونا للجمال</div><div class="price"><bdi>129 ₪</bdi></div></div></article>
+        <article class="card"><div class="ph"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/884885da-7d4c-4559-9954-c1054d3d7437/product-elan-earrings.webp" alt="حلق إيلان الذهبي"><button class="heart" aria-label="أضيفي للمفضّلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="quick">أضيفي للسلة</button></div><div class="info"><div class="cat-l">إكسسوارات</div><div class="name">حلق إيلان الذهبي</div><div class="price"><bdi>69 ₪</bdi></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gifting -->
+  <section class="block wrap">
+    <div class="gift">
+      <div class="ph">
+        <img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/ee3969e7-eba8-4d57-8e24-7857d83ac65b/editorial-gifting.webp" alt="ركن دافئ فيه حقيبة وكوب سيراميك وهدية بشريطة">
+        <span class="tag">دفتر الهدايا · العدد 01</span>
+      </div>
+      <div class="txt">
+        <span class="mark">M</span>
+        <div class="eyebrow">فن اللفتة الصغيرة</div>
+        <h2>إلهم.<br><span class="accent">أو ببساطة، إلك.</span></h2>
+        <p>هدايا مختارة بعناية لمناسبات الحياة الصغيرة، وللأيام اللي بتستاهل إشي خاص فيها.</p>
+        <div><a href="#" class="btn">اكتشفي الهدايا <span class="arr">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best sellers -->
+  <section class="block bg-beige" id="loved">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">الأكثر حبّاً</div>
+          <h2>مفضّلات كل يوم</h2>
+          <p>من الأكثر مبيعاً، قطع جمالها ما بيروح.</p>
+        </div>
+        <a href="#" class="link">عرض الكل ←</a>
+      </div>
+      <div class="products">
+        <article class="card"><div class="ph"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/689f82fa-6d22-44ab-b097-e14db5084061/product-noor-bag.webp" alt="حقيبة نور الصغيرة"><button class="heart" aria-label="أضيفي للمفضّلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="quick">أضيفي للسلة</button></div><div class="info"><div class="cat-l">حقائب</div><div class="name">حقيبة نور الصغيرة</div><div class="price"><bdi>219 ₪</bdi></div></div></article>
+        <article class="card"><div class="ph"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/db595598-5782-47cd-b2c9-55f355da3f90/product-little-gift-set.webp" alt="صندوق الهدية الصغير"><button class="heart" aria-label="أضيفي للمفضّلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="quick">أضيفي للسلة</button></div><div class="info"><div class="cat-l">هدايا ولايف ستايل</div><div class="name">صندوق الهدية الصغير</div><div class="price"><bdi>149 ₪</bdi></div></div></article>
+        <article class="card"><div class="ph"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/3de4e7a6-04bd-47e9-b71e-a61af349f8fd/product-velour-lip.webp" alt="ثنائي فيلور للشفايف"><span class="sale">تخفيض</span><button class="heart" aria-label="أضيفي للمفضّلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="quick">أضيفي للسلة</button></div><div class="info"><div class="cat-l">مكياج وجمال</div><div class="name">ثنائي فيلور للشفايف</div><div class="price"><bdi>79 ₪</bdi><s><bdi>95 ₪</bdi></s></div></div></article>
+        <article class="card"><div class="ph"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/068bdd6e-f0f8-4d63-9986-48de4c0e1dd0/product-mara-cup.webp" alt="كوب مارا السيراميك"><button class="heart" aria-label="أضيفي للمفضّلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="quick">أضيفي للسلة</button></div><div class="info"><div class="cat-l">أكواب</div><div class="name">كوب مارا السيراميك</div><div class="price"><bdi>79 ₪</bdi></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="block wrap" style="text-align:center">
+    <div class="eyebrow" style="justify-content:center">تجربة MAVE</div>
+    <p class="quote">«أحلى الأشياء غالباً أصغرها، <span class="accent">منختارها بعناية، ومنحبّها كل يوم.</span>»</p>
+    <div class="pillars">
+      <div><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg><h3>اختيار مدروس</h3><p>مجموعة متناسقة من الأزياء والجمال وأساسيات كل يوم.</p></div>
+      <div><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><h3>لمسة شخصية</h3><p>قطع سهل تصير إلك، وحلو تهديها.</p></div>
+      <div><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11"/><path d="M4 9h16M12 9v11M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z"/></svg><h3>تغليف أنيق</h3><p>تغليف منهتم فيه بنفس عناية الاختيار.</p></div>
+    </div>
+  </section>
+
+  <!-- Inspiration -->
+  <section class="block" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="eyebrow">بكل يوم</div><h2>إلهام صغير، كل يوم</h2></div>
+        <a href="#" class="link">MAVE على إنستغرام ←</a>
+      </div>
+      <div class="insp">
+        <a href="#"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/73c79f59-79eb-4dc5-b18a-2198875fa6b4/category-beauty.webp" alt="إلهام من MAVE 1"></a>
+        <a href="#"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/bd8a2448-35f0-4cd0-b920-951516baf731/category-bags.webp" alt="إلهام من MAVE 2"></a>
+        <a href="#"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/0dfc7dc5-9812-4500-8106-cb2f4d926c1c/category-lifestyle.webp" alt="إلهام من MAVE 3"></a>
+        <a href="#"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/88443747-c638-4053-9292-f00167ac6994/category-shawls.webp" alt="إلهام من MAVE 4"></a>
+        <a href="#"><img loading="lazy" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/ded9f161-3212-4da1-9bff-dff0b2c16fda/category-accessories.webp" alt="إلهام من MAVE 5"></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap ft">
+    <div>
+      <img class="logo-f" src="https://exact-view-screen-craft.lovable.app/__l5e/assets-v1/a9bd5c0b-564f-4a4e-a3ac-3c0b67de6c18/MAVE-logo-transparent.png" alt="MAVE">
+      <div class="tagline">تفاصيل صغيرة، مختارة بعناية.</div>
+      <p>مجموعة مختارة من الأزياء والجمال وقطع كل يوم، بتجتمع ببساطة وأناقة.</p>
+    </div>
+    <div><h4>تسوّقي</h4><ul><li><a href="#">حقائب</a></li><li><a href="#">مكياج وجمال</a></li><li><a href="#">إكسسوارات</a></li><li><a href="#">شالات وأوشحة</a></li><li><a href="#">Copymaster</a></li><li><a href="#">Copy One</a></li><li><a href="#">أكواب</a></li><li><a href="#">هدايا ولايف ستايل</a></li></ul></div>
+    <div><h4>خدمة العملاء</h4><ul><li><a href="#">أسئلة شائعة</a></li><li><a href="#">سياسة التوصيل</a></li><li><a href="#">الإرجاع والاستبدال</a></li><li><a href="#">حسابي</a></li><li><a href="#">سياسة الخصوصية</a></li><li><a href="#">الشروط والأحكام</a></li></ul></div>
+    <div><h4>تواصلي معنا</h4><ul><li>واتساب: <span class="note">بستنى الرقم</span></li><li>إيميل: <span class="note">بستنى الإيميل</span></li><li>إنستغرام · فيسبوك · تيك توك <span class="note">بستنى الروابط</span></li></ul><a href="#" class="care">تواصلي معنا ←</a></div>
+  </div>
+  <div class="wrap ft-bottom"><span>© 2026 MAVE — حقائب وجمال</span><span>توصيل لكل الضفة · الدفع عند الاستلام</span></div>
+</footer>
+
+<canvas id="motes" aria-hidden="true"></canvas>
+<script>
+// Light motes: very small, slow, faint. Off when the visitor prefers reduced motion.
+(() => {
+  const c = document.getElementById('motes');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { c.remove(); return; }
+  const ctx = c.getContext('2d');
+  let w, h, dpr, motes = [];
+  const count = () => Math.round(Math.min(46, (innerWidth * innerHeight) / 30000));
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    while (motes.length < count()) motes.push(make(true));
+    motes.length = count();
+  }
+  function make(anywhere) {
+    return {
+      x: Math.random() * w,
+      y: anywhere ? Math.random() * h : h + 10,
+      r: 0.6 + Math.random() * 1.1,              // 0.6–1.7px
+      vy: 0.05 + Math.random() * 0.12,           // slow rise
+      sway: Math.random() * Math.PI * 2,
+      a: 0.10 + Math.random() * 0.16,            // low opacity
+      tw: 0.003 + Math.random() * 0.004           // gentle breathing, no sparkle
+    };
+  }
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+    for (const m of motes) {
+      m.y -= m.vy; m.sway += 0.004; m.x += Math.sin(m.sway) * 0.08;
+      if (m.y < -10) Object.assign(m, make(false));
+      const alpha = m.a * (0.75 + 0.25 * Math.sin(m.sway * 6 * m.tw * 100));
+      const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 3);
+      g.addColorStop(0, `rgba(196,168,120,${alpha})`);
+      g.addColorStop(1, 'rgba(196,168,120,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 3, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  addEventListener('resize', resize); resize(); tick();
+})();
+</script>
+</body>
+</html>
