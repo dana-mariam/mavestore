@@ -183,12 +183,13 @@ TAIL = """
 <div class="font-switch" role="group" aria-label="مقارنة الخطوط (للمراجعة فقط)">الخط:
   <button data-f="1" aria-pressed="true">1</button><button data-f="2" aria-pressed="false">2</button><button data-f="3" aria-pressed="false">3</button>
 </div>
+<script src="assemble.js"></script>
 <script>
 // Hero entrance starts once the still-life image is decoded (max 2.5 s wait)
 (() => {
   const img = document.querySelector('[class*="max-w-[39rem]"] > img'); if (!img) return;
   const root = document.documentElement; root.classList.add('hero-wait');
-  let done = false; const go = () => { if (done) return; done = true; root.classList.remove('hero-wait'); root.classList.add('hero-go'); };
+  let done = false; const go = () => { if (done) return; done = true; root.classList.remove('hero-wait'); root.classList.add('hero-go'); window.maveAssemble && window.maveAssemble(); };
   (img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; })).then(() => img.decode?.().catch(() => {})).then(go);
   setTimeout(go, 2500);
 })();

@@ -133,3 +133,12 @@ html.hero-go .relative.z-10.max-w-xl > :nth-child(5) { animation-delay: 1.15s; }
 }
 
 html.hero-wait .max-w-\[39rem\].self-end > *, html.hero-wait .relative.z-10.max-w-xl > * { opacity: 0; }
+
+/* ===== Hero assemble: pieces fly in (assemble.js); the real photo is shown again when they land ===== */
+html.hero-go .max-w-\[39rem\].self-end > img { animation: none; opacity: 0; }
+html.hero-go.hero-done .max-w-\[39rem\].self-end > img { opacity: 1; }
+.hero-assemble { position: absolute; z-index: 0; perspective: 1100px; transform-style: preserve-3d; pointer-events: none; transform-origin: 50% 80%; }
+.hero-piece { position: absolute; inset: 0; background: center / 100% 100% no-repeat;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  will-change: transform, opacity; backface-visibility: hidden; }
+.hero-ghost { z-index: 0 !important; filter: blur(9px); }
