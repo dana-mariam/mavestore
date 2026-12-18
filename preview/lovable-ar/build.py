@@ -169,7 +169,7 @@ for i in range(1, 6):
 PAGES = {"home.src.html": "index.html", "shop.src.html": "shop.html", "product.src.html": "product.html"}
 
 EXTRA_MOTES = "".join(
-    f'<span class="hero-particle" style="left:{x}%;top:{y}%;animation-delay:-{d}s"></span>'
+    f'<span class="hero-particle" style="left:{x}%;top:{y}%;animation-delay:-{d * 2}s"></span>'
     for x, y, d in [(4, 40, 3), (12, 12, 14), (27, 52, 6), (33, 86, 19), (44, 34, 9), (56, 48, 22),
                     (68, 26, 12), (79, 58, 5), (84, 9, 17), (91, 82, 26), (23, 30, 11), (71, 90, 8)]
 )
@@ -237,6 +237,8 @@ for src, out in PAGES.items():
     h = re.sub(r">([^<>]+)<", tr_text, h)
     h = re.sub(r"<title>(.*?)</title>", lambda m: f"<title>{T.get(m.group(1), m.group(1))}</title>", h)
     # more, finer motes inside the hero's particle layer
+    # Removed by request: the "A little inspiration, daily" gallery section
+    h = re.sub(r'<section(?:(?!<section).)*?(?:A little inspiration, daily|إلهام صغير، كل يوم).*?</section>', '', h, count=1, flags=re.S)
     h = h.replace('<span class="hero-particle"', EXTRA_MOTES + '<span class="hero-particle"', 1)
     h = h.replace("</body>", TAIL + "</body>", 1)
     (HERE / out).write_text(h, encoding="utf-8")

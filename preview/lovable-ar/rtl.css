@@ -51,23 +51,29 @@ html[dir="rtl"] .lucide-arrow-left,
 html[dir="rtl"] .lucide-arrow-up-right,
 html[dir="rtl"] .lucide-arrow-down-right { scale: -1 1; }
 
-/* Light motes: very small, slow, faint — no stars, no sparkle */
+/* Light motes: tiny specks of light drifting slowly up through the background, like dust in sunlight.
+   Low opacity, soft glow, no stars, no sparkle, no flashing. */
 .hero-particle {
-  width: 2px !important;
-  height: 2px !important;
-  opacity: 0.32 !important;
-  background: color-mix(in oklab, var(--color-champagne) 80%, white) !important;
-  box-shadow: 0 0 6px 1px color-mix(in oklab, var(--color-champagne) 45%, transparent);
-  animation: mote-float 26s ease-in-out infinite alternate !important;
+  --o: .45;
+  width: 2px !important; height: 2px !important;
+  border-radius: 50%;
+  background: #c8a26a !important;
+  box-shadow: 0 0 3px 1px rgba(200, 162, 106, .6), 0 0 9px 2px rgba(200, 162, 106, .22);
+  opacity: 0;
+  pointer-events: none;
+  animation: mote-drift 38s linear infinite !important;
 }
-.hero-particle:nth-child(3n) { width: 1.5px !important; height: 1.5px !important; opacity: 0.22 !important; animation-duration: 34s !important; }
-.hero-particle:nth-child(4n) { opacity: 0.16 !important; animation-duration: 30s !important; }
-@keyframes mote-float {
-  0%   { transform: translate3d(0, 0, 0); }
-  50%  { transform: translate3d(-6px, -22px, 0); }
-  100% { transform: translate3d(5px, -40px, 0); }
+.hero-particle:nth-child(2n) { width: 1.5px !important; height: 1.5px !important; --o: .35; animation-duration: 46s !important; }
+.hero-particle:nth-child(3n) { width: 2.5px !important; height: 2.5px !important; --o: .3; animation-duration: 54s !important; }
+.hero-particle:nth-child(5n) { --o: .55; animation-duration: 42s !important; }
+@keyframes mote-drift {
+  0%   { transform: translate3d(0, 0, 0);        opacity: 0; }
+  15%  {                                          opacity: var(--o); }
+  50%  { transform: translate3d(10px, -60px, 0); opacity: var(--o); }
+  85%  {                                          opacity: var(--o); }
+  100% { transform: translate3d(-6px, -120px, 0); opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .hero-particle { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .hero-particle { animation: none !important; opacity: var(--o) !important; } }
 
 /* Review-only font switcher (not part of the store) */
 .font-switch { position: fixed; z-index: 60; bottom: 16px; left: 16px; display: flex; gap: 4px; align-items: center;
